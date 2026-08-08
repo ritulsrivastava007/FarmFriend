@@ -1,171 +1,76 @@
 import flet as ft
 
 
-def crop_advisor_screen(page: ft.Page):
+def crop_advisor_screen(page: ft.Page, navigate):
 
     page.bgcolor = "#F7F9F2"
     page.padding = 0
 
     # -------------------------------------------------
-    # Crop recommendation card
+    # Header
     # -------------------------------------------------
 
-    def crop_card(
-        rank,
-        emoji,
-        crop,
-        score,
-        water,
-        reason,
-        warning=None,
-    ):
+    header = ft.Container(
+        height=65,
+        padding=ft.Padding.symmetric(horizontal=12),
+        bgcolor="#FFFFFF",
+        content=ft.Row(
+            [
+                ft.IconButton(
+                    icon=ft.Icons.ARROW_BACK,
+                    icon_color="#31572C",
+                    icon_size=25,
+                    on_click=lambda e: navigate("home"),
+                ),
 
-        return ft.Container(
-            width=390,
-            padding=18,
-            margin=ft.Margin.only(bottom=12),
-            bgcolor="#FFFFFF",
-            border_radius=16,
-            border=ft.Border.all(1, "#E1E6DC"),
-            content=ft.Column(
-                [
-                    ft.Row(
-                        [
-                            ft.Container(
-                                content=ft.Text(
-                                    str(rank),
-                                    size=13,
-                                    weight=ft.FontWeight.BOLD,
-                                    color="#FFFFFF",
-                                ),
-                                width=28,
-                                height=28,
-                                alignment=ft.Alignment(0, 0),
-                                bgcolor="#4F772D",
-                                border_radius=14,
-                            ),
+                ft.Column(
+                    [
+                        ft.Text(
+                            "FarmFriend",
+                            size=11,
+                            color="#7A8275",
+                        ),
+                        ft.Text(
+                            "Crop Advisor",
+                            size=20,
+                            weight=ft.FontWeight.BOLD,
+                            color="#263522",
+                        ),
+                    ],
+                    spacing=1,
+                ),
 
-                            ft.Text(
-                                emoji,
-                                size=30,
-                            ),
+                ft.Container(expand=True),
 
-                            ft.Column(
-                                [
-                                    ft.Text(
-                                        crop,
-                                        size=19,
-                                        weight=ft.FontWeight.BOLD,
-                                        color="#263522",
-                                    ),
-                                    ft.Text(
-                                        reason,
-                                        size=12,
-                                        color="#7A8275",
-                                    ),
-                                ],
-                                spacing=2,
-                                expand=True,
-                            ),
-
-                            ft.Column(
-                                [
-                                    ft.Text(
-                                        f"{score}%",
-                                        size=22,
-                                        weight=ft.FontWeight.BOLD,
-                                        color="#4F772D",
-                                    ),
-                                    ft.Text(
-                                        "match",
-                                        size=10,
-                                        color="#7A8275",
-                                    ),
-                                ],
-                                spacing=0,
-                                horizontal_alignment=ft.CrossAxisAlignment.END,
-                            ),
-                        ],
-                        spacing=10,
+                ft.Container(
+                    content=ft.Icon(
+                        ft.Icons.AUTO_AWESOME,
+                        color="#4F772D",
+                        size=21,
                     ),
-
-                    ft.Container(height=13),
-
-                    ft.Row(
-                        [
-                            ft.Container(
-                                content=ft.Text(
-                                    f"💧 {water} water",
-                                    size=11,
-                                    color="#49616A",
-                                ),
-                                padding=ft.Padding.symmetric(
-                                    horizontal=9,
-                                    vertical=6,
-                                ),
-                                bgcolor="#E8F0F2",
-                                border_radius=14,
-                            ),
-
-                            ft.Container(expand=True),
-
-                            ft.Text(
-                                "View analysis →",
-                                size=12,
-                                weight=ft.FontWeight.BOLD,
-                                color="#4F772D",
-                            ),
-                        ]
-                    ),
-
-                    (
-                        ft.Container(
-                            margin=ft.Margin.only(top=12),
-                            padding=10,
-                            bgcolor="#F8F3E8",
-                            border_radius=10,
-                            content=ft.Row(
-                                [
-                                    ft.Icon(
-                                        ft.Icons.WARNING_AMBER_OUTLINED,
-                                        size=18,
-                                        color="#8A6A28",
-                                    ),
-                                    ft.Text(
-                                        warning,
-                                        size=11,
-                                        color="#6B5A2A",
-                                        expand=True,
-                                    ),
-                                ],
-                                spacing=7,
-                            ),
-                        )
-                        if warning
-                        else ft.Container()
-                    ),
-                ]
-            ),
-        )
+                    width=38,
+                    height=38,
+                    alignment=ft.Alignment(0, 0),
+                    bgcolor="#EAF2E3",
+                    border_radius=19,
+                ),
+            ]
+        ),
+    )
 
     # -------------------------------------------------
-    # Location / season
+    # Farm Information
     # -------------------------------------------------
 
-    location_card = ft.Container(
+    farm_info = ft.Container(
         width=390,
-        padding=18,
+        padding=16,
         bgcolor="#EAF2E3",
         border_radius=16,
         content=ft.Column(
             [
                 ft.Row(
                     [
-                        ft.Icon(
-                            ft.Icons.LOCATION_ON_OUTLINED,
-                            size=22,
-                            color="#4F772D",
-                        ),
                         ft.Column(
                             [
                                 ft.Text(
@@ -181,29 +86,63 @@ def crop_advisor_screen(page: ft.Page):
                                     color="#31572C",
                                 ),
                             ],
-                            spacing=2,
+                            spacing=3,
                             expand=True,
                         ),
+
+                        ft.Icon(
+                            ft.Icons.LOCATION_ON_OUTLINED,
+                            color="#4F772D",
+                            size=23,
+                        ),
+                    ]
+                ),
+
+                ft.Container(height=10),
+
+                ft.Row(
+                    [
+                        ft.Text(
+                            "3 acres",
+                            size=11,
+                            color="#5C6657",
+                        ),
+
+                        ft.Text(
+                            "•",
+                            color="#7A8275",
+                        ),
+
                         ft.Text(
                             "Kharif 2026",
-                            size=12,
-                            weight=ft.FontWeight.BOLD,
-                            color="#4F772D",
+                            size=11,
+                            color="#5C6657",
+                        ),
+
+                        ft.Text(
+                            "•",
+                            color="#7A8275",
+                        ),
+
+                        ft.Text(
+                            "Black soil",
+                            size=11,
+                            color="#5C6657",
                         ),
                     ],
-                    spacing=9,
+                    spacing=6,
                 ),
             ]
         ),
     )
 
     # -------------------------------------------------
-    # Weather summary
+    # Weather Card
     # -------------------------------------------------
 
     weather_card = ft.Container(
         width=390,
-        padding=18,
+        padding=16,
         bgcolor="#FFFFFF",
         border_radius=16,
         border=ft.Border.all(1, "#E1E6DC"),
@@ -212,116 +151,123 @@ def crop_advisor_screen(page: ft.Page):
                 ft.Row(
                     [
                         ft.Text(
-                            "🌦️",
-                            size=27,
+                            "TODAY'S CONDITIONS",
+                            size=10,
+                            weight=ft.FontWeight.BOLD,
+                            color="#7A8275",
                         ),
+
+                        ft.Container(expand=True),
+
+                        ft.Text(
+                            "Nashik",
+                            size=10,
+                            color="#7A8275",
+                        ),
+                    ]
+                ),
+
+                ft.Container(height=10),
+
+                ft.Row(
+                    [
+                        ft.Text(
+                            "🌦️",
+                            size=38,
+                        ),
+
                         ft.Column(
                             [
                                 ft.Text(
-                                    "Season outlook",
-                                    size=17,
+                                    "27°C",
+                                    size=25,
                                     weight=ft.FontWeight.BOLD,
                                     color="#263522",
                                 ),
                                 ft.Text(
-                                    "Next 3–4 months",
-                                    size=12,
-                                    color="#7A8275",
+                                    "Partly cloudy",
+                                    size=11,
+                                    color="#5C6657",
                                 ),
                             ],
-                            spacing=2,
+                            spacing=1,
                             expand=True,
                         ),
-                        ft.Container(
-                            content=ft.Text(
-                                "Moderate rain",
-                                size=11,
-                                weight=ft.FontWeight.BOLD,
-                                color="#49616A",
-                            ),
-                            padding=ft.Padding.symmetric(
-                                horizontal=9,
-                                vertical=6,
-                            ),
-                            bgcolor="#E8F0F2",
-                            border_radius=15,
+
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "Rain",
+                                    size=10,
+                                    color="#7A8275",
+                                ),
+                                ft.Text(
+                                    "65%",
+                                    size=14,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#31572C",
+                                ),
+                            ],
+                            horizontal_alignment=ft.CrossAxisAlignment.END,
+                            spacing=2,
                         ),
                     ],
-                    spacing=9,
+                    spacing=12,
                 ),
 
-                ft.Container(height=18),
+                ft.Container(height=12),
 
                 ft.Row(
                     [
                         ft.Column(
                             [
                                 ft.Text(
-                                    "🌧",
-                                    size=22,
-                                ),
-                                ft.Text(
-                                    "Rainfall",
-                                    size=11,
+                                    "Humidity",
+                                    size=9,
                                     color="#7A8275",
                                 ),
                                 ft.Text(
-                                    "Moderate",
-                                    size=13,
+                                    "72%",
+                                    size=11,
                                     weight=ft.FontWeight.BOLD,
                                     color="#263522",
                                 ),
                             ],
-                            spacing=2,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                            expand=True,
                         ),
-
-                        ft.Container(expand=True),
 
                         ft.Column(
                             [
                                 ft.Text(
-                                    "🌡",
-                                    size=22,
-                                ),
-                                ft.Text(
-                                    "Temperature",
-                                    size=11,
+                                    "Wind",
+                                    size=9,
                                     color="#7A8275",
                                 ),
                                 ft.Text(
-                                    "Above avg.",
-                                    size=13,
+                                    "14 km/h",
+                                    size=11,
                                     weight=ft.FontWeight.BOLD,
                                     color="#263522",
                                 ),
                             ],
-                            spacing=2,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                            expand=True,
                         ),
-
-                        ft.Container(expand=True),
 
                         ft.Column(
                             [
                                 ft.Text(
-                                    "💧",
-                                    size=22,
-                                ),
-                                ft.Text(
-                                    "Water",
-                                    size=11,
+                                    "Soil",
+                                    size=9,
                                     color="#7A8275",
                                 ),
                                 ft.Text(
-                                    "Moderate",
-                                    size=13,
+                                    "Moist",
+                                    size=11,
                                     weight=ft.FontWeight.BOLD,
                                     color="#263522",
                                 ),
                             ],
-                            spacing=2,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                            expand=True,
                         ),
                     ]
                 ),
@@ -330,140 +276,305 @@ def crop_advisor_screen(page: ft.Page):
     )
 
     # -------------------------------------------------
-    # AI explanation
+    # Advisor Summary
     # -------------------------------------------------
 
-    ai_card = ft.Container(
+    advisor_summary = ft.Container(
         width=390,
         padding=17,
-        bgcolor="#F0F4EC",
-        border_radius=15,
-        content=ft.Row(
+        bgcolor="#31572C",
+        border_radius=17,
+        content=ft.Column(
             [
-                ft.Container(
-                    content=ft.Icon(
-                        ft.Icons.AUTO_AWESOME,
-                        color="#FFFFFF",
-                        size=20,
-                    ),
-                    width=40,
-                    height=40,
-                    alignment=ft.Alignment(0, 0),
-                    bgcolor="#4F772D",
-                    border_radius=20,
-                ),
-
-                ft.Column(
+                ft.Row(
                     [
                         ft.Text(
-                            "Why these recommendations?",
-                            size=14,
-                            weight=ft.FontWeight.BOLD,
-                            color="#31572C",
+                            "✨",
+                            size=25,
                         ),
-                        ft.Text(
-                            "FarmFriend compared your soil, water, "
-                            "location and seasonal weather outlook.",
-                            size=12,
-                            color="#5C6657",
+
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "FarmFriend recommendation",
+                                    size=14,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#FFFFFF",
+                                ),
+
+                                ft.Text(
+                                    "Based on your farm conditions",
+                                    size=10,
+                                    color="#DCE8D4",
+                                ),
+                            ],
+                            spacing=2,
+                            expand=True,
                         ),
                     ],
-                    spacing=4,
-                    expand=True,
+                    spacing=10,
                 ),
-            ],
-            spacing=10,
-        ),
-    )
 
-    # -------------------------------------------------
-    # Header
-    # -------------------------------------------------
-
-    header = ft.Container(
-        height=65,
-        padding=ft.Padding.symmetric(horizontal=12),
-        content=ft.Row(
-            [
-                ft.IconButton(
-                    icon=ft.Icons.ARROW_BACK,
-                    icon_color="#31572C",
-                    icon_size=25,
-                ),
+                ft.Container(height=12),
 
                 ft.Text(
-                    "Crop Advisor",
-                    size=20,
+                    "Soybean looks like a strong match for "
+                    "your farm this season.",
+                    size=15,
                     weight=ft.FontWeight.BOLD,
-                    color="#263522",
+                    color="#FFFFFF",
                 ),
 
-                ft.Container(expand=True),
+                ft.Container(height=6),
 
-                ft.IconButton(
-                    icon=ft.Icons.REFRESH,
-                    icon_color="#31572C",
-                    icon_size=22,
+                ft.Text(
+                    "Your soil type, expected rainfall and current "
+                    "seasonal conditions make it a suitable option.",
+                    size=11,
+                    color="#DCE8D4",
                 ),
             ]
         ),
     )
 
     # -------------------------------------------------
-    # Main content
+    # Recommended Crops
+    # -------------------------------------------------
+
+    recommended_crops = [
+        {
+            "emoji": "🌱",
+            "crop": "Soybean",
+            "score": "92%",
+            "reason": "Good rainfall + suitable soil",
+        },
+        {
+            "emoji": "🌽",
+            "crop": "Maize",
+            "score": "86%",
+            "reason": "Good seasonal conditions",
+        },
+        {
+            "emoji": "🥜",
+            "crop": "Groundnut",
+            "score": "78%",
+            "reason": "Moderate water requirement",
+        },
+    ]
+
+    def recommendation_card(crop):
+
+        return ft.Container(
+            width=390,
+            padding=14,
+            bgcolor="#FFFFFF",
+            border_radius=15,
+            border=ft.Border.all(1, "#E1E6DC"),
+            content=ft.Row(
+                [
+                    ft.Container(
+                        content=ft.Text(
+                            crop["emoji"],
+                            size=25,
+                        ),
+                        width=50,
+                        height=50,
+                        alignment=ft.Alignment(0, 0),
+                        bgcolor="#EEF4E8",
+                        border_radius=14,
+                    ),
+
+                    ft.Column(
+                        [
+                            ft.Text(
+                                crop["crop"],
+                                size=14,
+                                weight=ft.FontWeight.BOLD,
+                                color="#263522",
+                            ),
+
+                            ft.Text(
+                                crop["reason"],
+                                size=10,
+                                color="#7A8275",
+                            ),
+                        ],
+                        spacing=3,
+                        expand=True,
+                    ),
+
+                    ft.Column(
+                        [
+                            ft.Text(
+                                crop["score"],
+                                size=17,
+                                weight=ft.FontWeight.BOLD,
+                                color="#4F772D",
+                            ),
+
+                            ft.Text(
+                                "match",
+                                size=9,
+                                color="#7A8275",
+                            ),
+                        ],
+                        horizontal_alignment=ft.CrossAxisAlignment.END,
+                        spacing=1,
+                    ),
+                ],
+                spacing=10,
+            ),
+        )
+
+    # -------------------------------------------------
+    # Crops To Avoid
+    # -------------------------------------------------
+
+    avoid_card = ft.Container(
+        width=390,
+        padding=16,
+        bgcolor="#FFF8ED",
+        border_radius=15,
+        border=ft.Border.all(1, "#F0E2C7"),
+        content=ft.Column(
+            [
+                ft.Row(
+                    [
+                        ft.Text(
+                            "⚠️",
+                            size=23,
+                        ),
+
+                        ft.Text(
+                            "Crops to consider carefully",
+                            size=14,
+                            weight=ft.FontWeight.BOLD,
+                            color="#6D5225",
+                        ),
+                    ],
+                    spacing=8,
+                ),
+
+                ft.Container(height=8),
+
+                ft.Text(
+                    "Cotton",
+                    size=13,
+                    weight=ft.FontWeight.BOLD,
+                    color="#4A3A1C",
+                ),
+
+                ft.Text(
+                    "Higher water demand and increased pest risk "
+                    "under the expected conditions.",
+                    size=10,
+                    color="#806B45",
+                ),
+
+                ft.Container(height=10),
+
+                ft.Text(
+                    "Rice",
+                    size=13,
+                    weight=ft.FontWeight.BOLD,
+                    color="#4A3A1C",
+                ),
+
+                ft.Text(
+                    "May require more reliable water availability "
+                    "than your farm currently has.",
+                    size=10,
+                    color="#806B45",
+                ),
+            ]
+        ),
+    )
+
+    # -------------------------------------------------
+    # Disclaimer
+    # -------------------------------------------------
+
+    disclaimer = ft.Container(
+        width=390,
+        padding=13,
+        bgcolor="#F0F4EC",
+        border_radius=13,
+        content=ft.Row(
+            [
+                ft.Icon(
+                    ft.Icons.INFO_OUTLINE,
+                    color="#6B755F",
+                    size=19,
+                ),
+
+                ft.Text(
+                    "Recommendations are estimates based on available "
+                    "weather, soil and seasonal information.",
+                    size=9,
+                    color="#6B755F",
+                    expand=True,
+                ),
+            ],
+            spacing=8,
+        ),
+    )
+
+    # -------------------------------------------------
+    # Main Content
     # -------------------------------------------------
 
     body = ft.Column(
         [
             header,
 
-            location_card,
+            ft.Container(height=12),
 
-            ft.Container(height=15),
+            farm_info,
+
+            ft.Container(height=12),
 
             weather_card,
 
-            ft.Container(height=18),
+            ft.Container(height=14),
 
-            ft.Text(
-                "RECOMMENDED FOR YOUR FARM",
-                size=11,
-                weight=ft.FontWeight.BOLD,
-                color="#7A8275",
+            advisor_summary,
+
+            ft.Container(height=20),
+
+            ft.Row(
+                [
+                    ft.Text(
+                        "RECOMMENDED FOR YOU",
+                        size=11,
+                        weight=ft.FontWeight.BOLD,
+                        color="#7A8275",
+                    ),
+
+                    ft.Container(expand=True),
+
+                    ft.Text(
+                        "This season",
+                        size=10,
+                        color="#4F772D",
+                    ),
+                ],
                 width=390,
             ),
 
             ft.Container(height=10),
 
-            crop_card(
-                1,
-                "🫘",
-                "Soybean",
-                91,
-                "Medium",
-                "Good match for this season",
-            ),
+            *[
+                recommendation_card(crop)
+                for crop in recommended_crops
+            ],
 
-            crop_card(
-                2,
-                "🧅",
-                "Onion",
-                84,
-                "Medium",
-                "Suitable for your soil",
-            ),
+            ft.Container(height=18),
 
-            crop_card(
-                3,
-                "🌾",
-                "Wheat",
-                72,
-                "High",
-                "Possible, but needs more water",
-                "Water availability may become a problem.",
-            ),
+            avoid_card,
 
-            ai_card,
+            ft.Container(height=12),
+
+            disclaimer,
 
             ft.Container(height=25),
         ],

@@ -1,511 +1,564 @@
 import flet as ft
 
 
-def home_screen(page: ft.Page):
+def home_screen(page: ft.Page, navigate):
 
     page.bgcolor = "#F7F9F2"
     page.padding = 0
 
     # -------------------------------------------------
-    # Sample farming posts
+    # Navigation helper
     # -------------------------------------------------
 
-    posts = [
-        {
-            "name": "Ramesh Patil",
-            "location": "Nashik, Maharashtra",
-            "crop": "Onion",
-            "title": "Low-cost onion farming method",
-            "description": (
-                "I tried this method on 2 acres this season. "
-                "Water usage was lower and the crop quality was better."
-            ),
-            "result": "+18% yield",
-            "tried": "127 farmers tried this",
-            "emoji": "🧅",
-        },
-        {
-            "name": "Suresh Kumar",
-            "location": "Coimbatore, Tamil Nadu",
-            "crop": "Tomato",
-            "title": "Better tomato irrigation schedule",
-            "description": (
-                "Sharing the irrigation schedule that worked well "
-                "during a low-water season."
-            ),
-            "result": "-15% water",
-            "tried": "84 farmers tried this",
-            "emoji": "🍅",
-        },
-        {
-            "name": "Amit Singh",
-            "location": "Ludhiana, Punjab",
-            "crop": "Wheat",
-            "title": "My wheat farming experiment",
-            "description": (
-                "Changed my sowing method this season and recorded "
-                "the results from start to harvest."
-            ),
-            "result": "+12% yield",
-            "tried": "63 farmers tried this",
-            "emoji": "🌾",
-        },
-    ]
-
-    # -------------------------------------------------
-    # Post card
-    # -------------------------------------------------
-
-    def create_post(post):
-
-        return ft.Container(
-            width=390,
-            padding=18,
-            margin=ft.Margin.only(bottom=15),
-            bgcolor="#FFFFFF",
-            border_radius=18,
-            border=ft.Border.all(1, "#E1E6DC"),
-            shadow=ft.BoxShadow(
-                blur_radius=8,
-                spread_radius=0,
-                offset=ft.Offset(0, 2),
-                color="#18000000",
-            ),
-            content=ft.Column(
-                [
-                    # Farmer information
-                    ft.Row(
-                        [
-                            ft.Container(
-                                content=ft.Text(
-                                    "👨‍🌾",
-                                    size=24,
-                                ),
-                                width=46,
-                                height=46,
-                                alignment=ft.Alignment(0, 0),
-                                bgcolor="#EEF4E8",
-                                border_radius=23,
-                            ),
-
-                            ft.Column(
-                                [
-                                    ft.Text(
-                                        post["name"],
-                                        size=16,
-                                        weight=ft.FontWeight.BOLD,
-                                        color="#263522",
-                                    ),
-                                    ft.Text(
-                                        post["location"],
-                                        size=12,
-                                        color="#7A8275",
-                                    ),
-                                ],
-                                spacing=2,
-                            ),
-
-                            ft.Container(expand=True),
-
-                            ft.Text(
-                                post["emoji"],
-                                size=28,
-                            ),
-                        ]
-                    ),
-
-                    ft.Container(height=15),
-
-                    # Crop tag
-                    ft.Container(
-                        content=ft.Text(
-                            f"🌱 {post['crop']}",
-                            size=13,
-                            weight=ft.FontWeight.BOLD,
-                            color="#31572C",
-                        ),
-                        padding=ft.Padding.symmetric(
-                            horizontal=12,
-                            vertical=6,
-                        ),
-                        bgcolor="#EAF2E3",
-                        border_radius=20,
-                    ),
-
-                    ft.Container(height=10),
-
-                    # Title
-                    ft.Text(
-                        post["title"],
-                        size=20,
-                        weight=ft.FontWeight.BOLD,
-                        color="#263522",
-                    ),
-
-                    ft.Container(height=7),
-
-                    # Description
-                    ft.Text(
-                        post["description"],
-                        size=14,
-                        color="#5C6657",
-                        max_lines=3,
-                        overflow=ft.TextOverflow.ELLIPSIS,
-                    ),
-
-                    ft.Container(height=15),
-
-                    # Result section
-                    ft.Container(
-                        padding=14,
-                        bgcolor="#F4F7F0",
-                        border_radius=12,
-                        content=ft.Row(
-                            [
-                                ft.Column(
-                                    [
-                                        ft.Text(
-                                            "RESULT",
-                                            size=10,
-                                            weight=ft.FontWeight.BOLD,
-                                            color="#7A8275",
-                                        ),
-                                        ft.Text(
-                                            post["result"],
-                                            size=19,
-                                            weight=ft.FontWeight.BOLD,
-                                            color="#4F772D",
-                                        ),
-                                    ],
-                                    spacing=2,
-                                ),
-
-                                ft.Container(expand=True),
-
-                                ft.Column(
-                                    [
-                                        ft.Text(
-                                            "COMMUNITY",
-                                            size=10,
-                                            weight=ft.FontWeight.BOLD,
-                                            color="#7A8275",
-                                        ),
-                                        ft.Text(
-                                            post["tried"],
-                                            size=12,
-                                            color="#4F5A48",
-                                        ),
-                                    ],
-                                    spacing=2,
-                                    horizontal_alignment=ft.CrossAxisAlignment.END,
-                                ),
-                            ]
-                        ),
-                    ),
-
-                    ft.Container(height=14),
-
-                    # Actions
-                    ft.Row(
-                        [
-                            ft.TextButton(
-                                content=ft.Row(
-                                    [
-                                        ft.Icon(
-                                            ft.Icons.VOLUNTEER_ACTIVISM_OUTLINED,
-                                            size=20,
-                                        ),
-                                        ft.Text("Try this"),
-                                    ],
-                                    spacing=5,
-                                ),
-                                style=ft.ButtonStyle(
-                                    color="#4F772D",
-                                ),
-                            ),
-
-                            ft.TextButton(
-                                content=ft.Row(
-                                    [
-                                        ft.Icon(
-                                            ft.Icons.FORUM_OUTLINED,
-                                            size=20,
-                                        ),
-                                        ft.Text("Discuss"),
-                                    ],
-                                    spacing=5,
-                                ),
-                                style=ft.ButtonStyle(
-                                    color="#5C6657",
-                                ),
-                            ),
-                        ]
-                    ),
-                ]
-            ),
-        )
+    def open_screen(screen_name):
+        navigate(screen_name)
 
     # -------------------------------------------------
     # Header
     # -------------------------------------------------
 
     header = ft.Container(
-        padding=ft.Padding.only(
-            left=20,
-            right=20,
-            top=18,
-            bottom=12,
-        ),
-        bgcolor="#F7F9F2",
+        height=70,
+        padding=ft.Padding.symmetric(horizontal=18),
+        bgcolor="#FFFFFF",
         content=ft.Row(
             [
                 ft.Column(
                     [
                         ft.Text(
                             "Good morning 👋",
-                            size=14,
+                            size=12,
                             color="#7A8275",
                         ),
                         ft.Text(
-                            "FarmFriend",
-                            size=27,
+                            "Ritul's Farm",
+                            size=21,
                             weight=ft.FontWeight.BOLD,
-                            color="#31572C",
+                            color="#263522",
                         ),
                     ],
                     spacing=2,
+                    expand=True,
                 ),
 
-                ft.Container(expand=True),
-
                 ft.Container(
-                    content=ft.Icon(
-                        ft.Icons.NOTIFICATIONS_OUTLINED,
-                        color="#31572C",
-                        size=25,
+                    content=ft.Text(
+                        "R",
+                        size=16,
+                        weight=ft.FontWeight.BOLD,
+                        color="#FFFFFF",
                     ),
-                    width=45,
-                    height=45,
+                    width=42,
+                    height=42,
                     alignment=ft.Alignment(0, 0),
-                    bgcolor="#FFFFFF",
-                    border_radius=14,
-                    border=ft.Border.all(1, "#E1E6DC"),
+                    bgcolor="#4F772D",
+                    border_radius=21,
                 ),
             ]
         ),
     )
 
     # -------------------------------------------------
-    # Search
+    # Farm summary
     # -------------------------------------------------
 
-    search = ft.Container(
+    farm_summary = ft.Container(
         width=390,
-        height=50,
-        bgcolor="#FFFFFF",
-        border_radius=14,
-        border=ft.Border.all(1, "#E1E6DC"),
-        padding=ft.Padding.symmetric(horizontal=15),
-        content=ft.Row(
+        padding=18,
+        bgcolor="#EAF2E3",
+        border_radius=18,
+        content=ft.Column(
             [
-                ft.Icon(
-                    ft.Icons.SEARCH,
-                    color="#7A8275",
-                    size=22,
+                ft.Row(
+                    [
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "MY FARM",
+                                    size=10,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#6B755F",
+                                ),
+                                ft.Text(
+                                    "Nashik, Maharashtra",
+                                    size=16,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#31572C",
+                                ),
+                            ],
+                            spacing=3,
+                            expand=True,
+                        ),
+
+                        ft.Icon(
+                            ft.Icons.LOCATION_ON_OUTLINED,
+                            color="#4F772D",
+                            size=25,
+                        ),
+                    ]
                 ),
-                ft.Text(
-                    "Search farming methods...",
-                    size=14,
-                    color="#8A9184",
+
+                ft.Container(height=15),
+
+                ft.Row(
+                    [
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "3",
+                                    size=20,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#263522",
+                                ),
+                                ft.Text(
+                                    "Acres",
+                                    size=11,
+                                    color="#6B755F",
+                                ),
+                            ],
+                            spacing=2,
+                        ),
+
+                        ft.Container(expand=True),
+
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "2",
+                                    size=20,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#263522",
+                                ),
+                                ft.Text(
+                                    "Crops",
+                                    size=11,
+                                    color="#6B755F",
+                                ),
+                            ],
+                            spacing=2,
+                        ),
+
+                        ft.Container(expand=True),
+
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "Kharif",
+                                    size=16,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#263522",
+                                ),
+                                ft.Text(
+                                    "2026",
+                                    size=11,
+                                    color="#6B755F",
+                                ),
+                            ],
+                            spacing=2,
+                        ),
+                    ]
                 ),
-            ],
+            ]
         ),
     )
 
     # -------------------------------------------------
-    # Quick categories
+    # Advisor banner
     # -------------------------------------------------
 
-    categories = ft.Row(
+    advisor_banner = ft.Container(
+        width=390,
+        padding=16,
+        bgcolor="#FFFFFF",
+        border_radius=16,
+        border=ft.Border.all(1, "#E1E6DC"),
+        on_click=lambda e: navigate("advisor"),
+        content=ft.Row(
+            [
+                ft.Container(
+                    content=ft.Text(
+                        "🌦️",
+                        size=27,
+                    ),
+                    width=45,
+                    height=45,
+                    alignment=ft.Alignment(0, 0),
+                    bgcolor="#E8F0F2",
+                    border_radius=14,
+                ),
+
+                ft.Column(
+                    [
+                        ft.Text(
+                            "Your crop advisor has an update",
+                            size=14,
+                            weight=ft.FontWeight.BOLD,
+                            color="#263522",
+                        ),
+                        ft.Text(
+                            "Soybean looks like a strong match this season.",
+                            size=11,
+                            color="#7A8275",
+                        ),
+                    ],
+                    spacing=3,
+                    expand=True,
+                ),
+
+                ft.Icon(
+                    ft.Icons.CHEVRON_RIGHT,
+                    color="#7A8275",
+                ),
+            ],
+            spacing=10,
+        ),
+    )
+
+    # -------------------------------------------------
+    # Quick actions
+    # -------------------------------------------------
+
+    def quick_action(icon, title, subtitle, screen):
+
+        return ft.Container(
+            width=188,
+            height=105,
+            padding=14,
+            bgcolor="#FFFFFF",
+            border_radius=15,
+            border=ft.Border.all(1, "#E1E6DC"),
+            on_click=lambda e: open_screen(screen),
+            content=ft.Column(
+                [
+                    ft.Icon(
+                        icon,
+                        size=26,
+                        color="#4F772D",
+                    ),
+                    ft.Text(
+                        title,
+                        size=14,
+                        weight=ft.FontWeight.BOLD,
+                        color="#263522",
+                    ),
+                    ft.Text(
+                        subtitle,
+                        size=10,
+                        color="#7A8275",
+                    ),
+                ],
+                spacing=4,
+            ),
+        )
+
+    quick_actions = ft.Row(
         [
-            ft.Container(
-                content=ft.Text(
-                    "🌾 My crops",
-                    size=13,
-                    weight=ft.FontWeight.BOLD,
-                    color="#31572C",
-                ),
-                padding=ft.Padding.symmetric(
-                    horizontal=14,
-                    vertical=9,
-                ),
-                bgcolor="#EAF2E3",
-                border_radius=20,
+            quick_action(
+                ft.Icons.FORUM_OUTLINED,
+                "Community",
+                "Ask farmers",
+                "chat",
             ),
-            ft.Container(
-                content=ft.Text(
-                    "🔥 Trending",
-                    size=13,
-                    weight=ft.FontWeight.BOLD,
-                    color="#6B5A2A",
-                ),
-                padding=ft.Padding.symmetric(
-                    horizontal=14,
-                    vertical=9,
-                ),
-                bgcolor="#F5F0DC",
-                border_radius=20,
-            ),
-            ft.Container(
-                content=ft.Text(
-                    "📍 Nearby",
-                    size=13,
-                    weight=ft.FontWeight.BOLD,
-                    color="#49616A",
-                ),
-                padding=ft.Padding.symmetric(
-                    horizontal=14,
-                    vertical=9,
-                ),
-                bgcolor="#E8F0F2",
-                border_radius=20,
+
+            quick_action(
+                ft.Icons.STORE_OUTLINED,
+                "Farm Market",
+                "Buy & sell crops",
+                "market",
             ),
         ],
-        spacing=8,
-        scroll=ft.ScrollMode.AUTO,
+        spacing=12,
+    )
+
+    # -------------------------------------------------
+    # Recent community post
+    # -------------------------------------------------
+
+    community_post = ft.Container(
+        width=390,
+        padding=16,
+        bgcolor="#FFFFFF",
+        border_radius=16,
+        border=ft.Border.all(1, "#E1E6DC"),
+        content=ft.Column(
+            [
+                ft.Row(
+                    [
+                        ft.Container(
+                            content=ft.Text(
+                                "S",
+                                size=13,
+                                weight=ft.FontWeight.BOLD,
+                                color="#FFFFFF",
+                            ),
+                            width=35,
+                            height=35,
+                            alignment=ft.Alignment(0, 0),
+                            bgcolor="#6B8E4E",
+                            border_radius=18,
+                        ),
+
+                        ft.Column(
+                            [
+                                ft.Text(
+                                    "Suresh Kumar",
+                                    size=13,
+                                    weight=ft.FontWeight.BOLD,
+                                    color="#263522",
+                                ),
+                                ft.Text(
+                                    "Pune • 2 hours ago",
+                                    size=10,
+                                    color="#7A8275",
+                                ),
+                            ],
+                            spacing=2,
+                            expand=True,
+                        ),
+
+                        ft.Text(
+                            "🌱",
+                            size=18,
+                        ),
+                    ]
+                ),
+
+                ft.Container(height=10),
+
+                ft.Text(
+                    "Has anyone tried drip irrigation for tomatoes "
+                    "on black soil? Looking for some advice.",
+                    size=14,
+                    color="#374131",
+                ),
+
+                ft.Container(height=10),
+
+                ft.Row(
+                    [
+                        ft.Text(
+                            "💬 12 replies",
+                            size=11,
+                            color="#6B755F",
+                        ),
+
+                        ft.Container(expand=True),
+
+                        ft.Text(
+                            "Join discussion →",
+                            size=11,
+                            weight=ft.FontWeight.BOLD,
+                            color="#4F772D",
+                        ),
+                    ]
+                ),
+            ]
+        ),
+    )
+
+    # -------------------------------------------------
+    # Today's insight
+    # -------------------------------------------------
+
+    insight = ft.Container(
+        width=390,
+        padding=16,
+        bgcolor="#F0F4EC",
+        border_radius=15,
+        content=ft.Row(
+            [
+                ft.Text(
+                    "💡",
+                    size=25,
+                ),
+
+                ft.Column(
+                    [
+                        ft.Text(
+                            "Today's FarmFriend insight",
+                            size=13,
+                            weight=ft.FontWeight.BOLD,
+                            color="#31572C",
+                        ),
+                        ft.Text(
+                            "Farmers near you are discussing "
+                            "water-saving methods.",
+                            size=11,
+                            color="#5C6657",
+                        ),
+                    ],
+                    spacing=3,
+                    expand=True,
+                ),
+            ],
+            spacing=10,
+        ),
     )
 
     # -------------------------------------------------
     # Bottom navigation
     # -------------------------------------------------
 
-    bottom_navigation = ft.Container(
+    home_nav = ft.GestureDetector(
+        content=ft.Column(
+            [
+                ft.Icon(
+                    ft.Icons.HOME,
+                    color="#4F772D",
+                    size=22,
+                ),
+                ft.Text(
+                    "Home",
+                    size=10,
+                    color="#4F772D",
+                ),
+            ],
+            spacing=2,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        on_tap=lambda e: navigate("home"),
+    )
+
+    community_nav = ft.GestureDetector(
+        content=ft.Column(
+            [
+                ft.Icon(
+                    ft.Icons.FORUM_OUTLINED,
+                    color="#7A8275",
+                    size=22,
+                ),
+                ft.Text(
+                    "Community",
+                    size=10,
+                    color="#7A8275",
+                ),
+            ],
+            spacing=2,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        on_tap=lambda e: navigate("chat"),
+    )
+
+    advisor_nav = ft.GestureDetector(
+        content=ft.Column(
+            [
+                ft.Icon(
+                    ft.Icons.AUTO_AWESOME,
+                    color="#7A8275",
+                    size=22,
+                ),
+                ft.Text(
+                    "Advisor",
+                    size=10,
+                    color="#7A8275",
+                ),
+            ],
+            spacing=2,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        on_tap=lambda e: navigate("advisor"),
+    )
+
+    market_nav = ft.GestureDetector(
+        content=ft.Column(
+            [
+                ft.Icon(
+                    ft.Icons.STORE_OUTLINED,
+                    color="#7A8275",
+                    size=22,
+                ),
+                ft.Text(
+                    "Market",
+                    size=10,
+                    color="#7A8275",
+                ),
+            ],
+            spacing=2,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        on_tap=lambda e: navigate("market"),
+    )
+
+    bottom_nav = ft.Container(
+        height=70,
         bgcolor="#FFFFFF",
         border=ft.Border.only(
             top=ft.BorderSide(1, "#E1E6DC"),
         ),
-        padding=ft.Padding.only(
-            top=8,
-            bottom=8,
-        ),
         content=ft.Row(
             [
-                ft.Column(
-                    [
-                        ft.Icon(
-                            ft.Icons.HOME_ROUNDED,
-                            color="#4F772D",
-                            size=23,
-                        ),
-                        ft.Text(
-                            "Home",
-                            size=11,
-                            color="#4F772D",
-                            weight=ft.FontWeight.BOLD,
-                        ),
-                    ],
-                    spacing=2,
-                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                ),
-
-                ft.Column(
-                    [
-                        ft.Icon(
-                            ft.Icons.SPA_OUTLINED,
-                            color="#7A8275",
-                            size=23,
-                        ),
-                        ft.Text(
-                            "Methods",
-                            size=11,
-                            color="#7A8275",
-                        ),
-                    ],
-                    spacing=2,
-                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                ),
-
-                ft.Container(
-                    content=ft.Icon(
-                        ft.Icons.ADD,
-                        color="#FFFFFF",
-                        size=27,
-                    ),
-                    width=54,
-                    height=54,
-                    alignment=ft.Alignment(0, 0),
-                    bgcolor="#4F772D",
-                    border_radius=27,
-                ),
-
-                ft.Column(
-                    [
-                        ft.Icon(
-                            ft.Icons.GROUP_OUTLINED,
-                            color="#7A8275",
-                            size=23,
-                        ),
-                        ft.Text(
-                            "Community",
-                            size=11,
-                            color="#7A8275",
-                        ),
-                    ],
-                    spacing=2,
-                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                ),
-
-                ft.Column(
-                    [
-                        ft.Icon(
-                            ft.Icons.PERSON_OUTLINE,
-                            color="#7A8275",
-                            size=23,
-                        ),
-                        ft.Text(
-                            "My Farm",
-                            size=11,
-                            color="#7A8275",
-                        ),
-                    ],
-                    spacing=2,
-                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                ),
+                home_nav,
+                community_nav,
+                advisor_nav,
+                market_nav,
             ],
             alignment=ft.MainAxisAlignment.SPACE_AROUND,
         ),
     )
 
     # -------------------------------------------------
-    # Main screen
+    # Main content
     # -------------------------------------------------
 
-    post_list = ft.Column(
-        [
-            create_post(post)
-            for post in posts
-        ],
-        spacing=0,
-    )
-
-    body = ft.Column(
+    content = ft.Column(
         [
             header,
-            search,
+
+            ft.Container(height=12),
+
+            farm_summary,
+
             ft.Container(height=14),
-            categories,
+
+            advisor_banner,
+
             ft.Container(height=18),
-            post_list,
+
+            ft.Text(
+                "QUICK ACTIONS",
+                size=11,
+                weight=ft.FontWeight.BOLD,
+                color="#7A8275",
+                width=390,
+            ),
+
+            ft.Container(height=9),
+
+            quick_actions,
+
+            ft.Container(height=18),
+
+            ft.Text(
+                "FROM YOUR COMMUNITY",
+                size=11,
+                weight=ft.FontWeight.BOLD,
+                color="#7A8275",
+                width=390,
+            ),
+
+            ft.Container(height=9),
+
+            community_post,
+
+            ft.Container(height=14),
+
+            insight,
+
+            ft.Container(height=20),
         ],
         horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         scroll=ft.ScrollMode.AUTO,
         expand=True,
     )
 
+    # -------------------------------------------------
+    # Final page
+    # -------------------------------------------------
+
     return ft.Column(
         [
-            body,
-            bottom_navigation,
+            content,
+            bottom_nav,
         ],
         spacing=0,
         expand=True,

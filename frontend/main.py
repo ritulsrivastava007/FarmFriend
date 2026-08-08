@@ -1,6 +1,6 @@
 import flet as ft
 
-from screens.crop_advisor_screen import crop_advisor_screen
+from app_router import AppRouter
 
 
 def main(page: ft.Page):
@@ -10,9 +10,11 @@ def main(page: ft.Page):
     page.window.width = 430
     page.window.height = 850
 
-    page.add(
-        crop_advisor_screen(page)
-    )
+    page.bgcolor = "#F7F9F2"
+
+    router = AppRouter(page)
+
+    router.show_home()
 
 
 ft.run(main)
