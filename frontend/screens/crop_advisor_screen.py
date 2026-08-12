@@ -1,7 +1,8 @@
 import flet as ft
+import httpx
 
 
-def crop_advisor_screen(page: ft.Page, navigate):
+async def crop_advisor_screen(page: ft.Page, navigate):
 
     page.bgcolor = "#F7F9F2"
     page.padding = 0
