@@ -3,6 +3,7 @@ const analyzeButton = document.getElementById("analyzeButton");
 
 let selectedImage = null;
 
+
 cropImage.addEventListener("change", (event) => {
     const file = event.target.files[0];
 
@@ -17,6 +18,7 @@ cropImage.addEventListener("change", (event) => {
 
     showImagePreview(file);
 });
+
 
 function showImagePreview(file) {
 
@@ -36,19 +38,61 @@ function showImagePreview(file) {
         cropImage.parentElement.appendChild(preview);
     }
 
-    const imageURL = URL.createObjectURL(file);
-
-    preview.src = imageURL;
+    preview.src = URL.createObjectURL(file);
 }
 
-analyzeButton.addEventListener("click", () => {
+
+analyzeButton.addEventListener("click", async () => {
 
     if (!selectedImage) {
         alert("Please select a crop image first.");
         return;
     }
 
-    console.log("Ready to analyze:", selectedImage.name);
+    const formData = new FormData();
 
-    alert("Image selected successfully. AI analysis will be connected next.");
+    formData.append("image", selectedImage);
+
+    analyzeButton.disabled = true;
+    analyzeButton.textContent = "Analyzing...";
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8000/disease/analyze",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Failed to analyze image."
+            );
+        }
+
+        console.log("Analysis result:", data);
+
+        alert(
+            `Disease: ${data.disease}\n` +
+            `Confidence: ${data.confidence}\n` +
+            `Severity: ${data.severity}`
+        );
+
+    } catch (error) {
+
+        console.error("Analysis error:", error);
+
+        alert(
+            `Analysis failed: ${error.message}`
+        );
+
+    } finally {
+
+        analyzeButton.disabled = false;
+        analyzeButton.textContent = "Analyze Crop";
+    }
 });
