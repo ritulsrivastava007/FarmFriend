@@ -1,0 +1,74 @@
+.disease-page {
+    min-height: 100vh;
+    padding: 24px;
+    background: #f4f8f2;
+}
+
+.disease-page header {
+    margin-bottom: 30px;
+}
+
+.disease-page header button {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.disease-page h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.disease-page header p {
+    color: #6b7280;
+}
+
+.upload-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.upload-box {
+    background: #ffffff;
+    border: 2px dashed #cbd5c0;
+    border-radius: 20px;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.upload-box h2 {
+    margin-bottom: 8px;
+}
+
+.upload-box p {
+    color: #6b7280;
+    margin-bottom: 22px;
+}
+
+.upload-box input {
+    max-width: 100%;
+}
+
+#analyzeButton {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #2f7d32;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#analyzeButton:hover {
+    background: #256628;
+}

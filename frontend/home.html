@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>FarmFriend - Home</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <main class="home-container">
+
+        <!-- Header -->
+
+        <header class="home-header">
+
+            <div class="brand">
+
+                <span class="brand-icon">🌱</span>
+
+                <span class="brand-name">
+                    FarmFriend
+                </span>
+
+            </div>
+
+            <button class="profile-button"
+                    onclick="navigateTo('profile')">
+
+                👤
+
+            </button>
+
+        </header>
+
+
+        <!-- Welcome -->
+
+        <section class="welcome-section">
+
+            <h1>
+                Welcome back, Farmer!
+            </h1>
+
+            <p>
+                Your smart farming assistant is ready to help.
+            </p>
+
+        </section>
+
+
+        <!-- Features -->
+
+        <section class="feature-grid">
+
+            <div class="feature-card"
+                 onclick="navigateTo('disease')">
+
+                <div class="feature-icon">
+                    🌱
+                </div>
+
+                <h3>
+                    Disease Detection
+                </h3>
+
+                <p>
+                    Identify possible crop diseases
+                    from a plant image.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card"
+                 onclick="navigateTo('weather')">
+
+                <div class="feature-icon">
+                    🌦️
+                </div>
+
+                <h3>
+                    Weather
+                </h3>
+
+                <p>
+                    Check weather conditions
+                    for your farm.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card"
+                 onclick="navigateTo('market')">
+
+                <div class="feature-icon">
+                    💰
+                </div>
+
+                <h3>
+                    Market Prices
+                </h3>
+
+                <p>
+                    Track current crop market
+                    prices and trends.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card"
+                 onclick="navigateTo('crops')">
+
+                <div class="feature-icon">
+                    🌾
+                </div>
+
+                <h3>
+                    Crop Advice
+                </h3>
+
+                <p>
+                    Get recommendations for
+                    suitable crops.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

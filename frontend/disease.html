@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>FarmFriend - Disease Detection</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/disease.css">
+</head>
+
+<body>
+
+    <main class="disease-page">
+
+        <header>
+            <button onclick="navigateTo('home')">
+                ← Back
+            </button>
+
+            <h1>🌱 Disease Detection</h1>
+
+            <p>
+                Upload a crop image to identify possible diseases.
+            </p>
+        </header>
+
+        <section class="upload-section">
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h2>
+                    Upload Crop Image
+                </h2>
+
+                <p>
+                    Choose a clear image of the affected plant.
+                </p>
+
+                <input
+                    type="file"
+                    id="cropImage"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <button id="analyzeButton">
+                Analyze Crop
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/disease.js"></script>
+</body>
+
+</html>
